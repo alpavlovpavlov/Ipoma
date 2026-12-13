@@ -107,6 +107,13 @@
   text-align: center;
 }
 
+/* Search heading */
+.search > h1 {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
 /* Search form */
 .search-form {
   width: 50%;
