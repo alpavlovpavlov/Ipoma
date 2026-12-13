@@ -151,6 +151,7 @@ export async function immDetailsPage(ctx) {
             const currentItem = await getItem(imm.options[i].item);
             items.push(currentItem);
         }
+        console.log(items);
         
         ctx.render(immDetailsTemplate(imm, false, items, currentUser));
     } catch (error) {
