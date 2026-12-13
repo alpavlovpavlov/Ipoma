@@ -125,7 +125,7 @@
 .search {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 500px minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   column-gap: 30px;
   align-items: start;
