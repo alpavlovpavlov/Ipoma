@@ -36,7 +36,21 @@ const searchTemplate = (results, isLoading) => html`
                     ? html`
                         <div class="search-result">
                             ${results.length > 0
-                                ? html`${results.map(tableTemplate)}`
+                                ? html`
+                                    <table class="files-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Brand</th>
+                                                <th>Label</th>
+                                                <th>Type</th>
+                                                <th>Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${results.map(tableTemplate)}
+                                        </tbody>
+                                    </table>
+                                `
                                 : html`
                                     <div class="no-match">
                                         <p>No match was found!</p>
@@ -49,31 +63,39 @@ const searchTemplate = (results, isLoading) => html`
                 }
             `
         }
+
+        <!-- ${isLoading
+            ? html`<h3>Loading &hellip;</h3>`
+            : html`
+                ${Array.isArray(results) == true
+                    ? html`
+                        <div class="search-result">
+                            ${results.length > 0
+                                ? html`${results.map(immTemplate)}`
+                                : html`
+                                    <div class="no-match">
+                                        <p>No match was found!</p>
+                                    </div>
+                                `
+                            }
+                        </div>
+                    `
+                    : ''
+                }
+            `
+        } -->
     </section>
 `;
 
 const tableTemplate = (result) => html`
-    <table class="files-table">
-        <thead>
-            <tr>
-                <th>Brand</th>
-                <th>Label</th>
-                <th>Type</th>
-                <th>Details</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>${result.producer}</td>
-                <td>${result.label}</td>
-                <td>${result.type}</td>
-                <td>
-                    <a class="button" href="/imm-details/${result._id}">Details</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <tr>
+        <td>${result.producer}</td>
+        <td>${result.label}</td>
+        <td>${result.type}</td>
+        <td>
+            <a class="button" href="/imm-details/${result._id}">Details</a>
+        </td>
+    </tr>
 `;
 
 // const immTemplate = (result) => html`
