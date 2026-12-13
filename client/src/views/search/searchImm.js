@@ -37,6 +37,7 @@ const searchTemplate = (results, isLoading) => html`
                         <div class="wrap-table">
                             ${results.length > 0
                                 ? html`
+                                    <h1></h1>
                                     <h2>Search Results</h2>
                                     <table class="right-table">
                                         <thead>
@@ -77,20 +78,6 @@ const tableTemplate = (result) => html`
         </td>
     </tr>
 `;
-
-// const immTemplate = (result) => html`
-//     <div class="result">
-//         <div class="card">
-//             <div class="info">
-//                 <p class="meme-title">${result.producer}</p>
-//                 <p class="meme-title">${result.label}</p>
-//             </div>
-//             <div id="data-buttons">
-//                 <a class="button" href="/imm-details/${result._id}">Details</a>
-//             </div>
-//         </div>
-//     </div>
-// `;
 
 let context = null;
 
