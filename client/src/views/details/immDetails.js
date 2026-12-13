@@ -150,9 +150,8 @@ export async function immDetailsPage(ctx) {
         for (let i = 0; i < imm.options.length; i++) {
             const currentItem = await getItem(imm.options[i].item);
             const found = items.find((element) => element.name === currentItem.name);
-            if (found == undefined) items.push(currentItem);
+            if (!found) items.push(currentItem);
         }
-        console.log(items);
         
         ctx.render(immDetailsTemplate(imm, false, items, currentUser));
     } catch (error) {
