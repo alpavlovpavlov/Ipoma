@@ -149,7 +149,8 @@ export async function immDetailsPage(ctx) {
 
         for (let i = 0; i < imm.options.length; i++) {
             const currentItem = await getItem(imm.options[i].item);
-            if (!items.includes(currentItem)) items.push(currentItem);
+            const found = items.find((element) => element.name === currentItem.name);
+            if (found == undefined) items.push(currentItem);
         }
         console.log(items);
         
