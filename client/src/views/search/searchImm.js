@@ -63,27 +63,6 @@ const searchTemplate = (results, isLoading) => html`
                 }
             `
         }
-
-        <!-- ${isLoading
-            ? html`<h3>Loading &hellip;</h3>`
-            : html`
-                ${Array.isArray(results) == true
-                    ? html`
-                        <div class="search-result">
-                            ${results.length > 0
-                                ? html`${results.map(immTemplate)}`
-                                : html`
-                                    <div class="no-match">
-                                        <p>No match was found!</p>
-                                    </div>
-                                `
-                            }
-                        </div>
-                    `
-                    : ''
-                }
-            `
-        } -->
     </section>
 `;
 
