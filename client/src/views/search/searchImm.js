@@ -36,7 +36,7 @@ const searchTemplate = (results, isLoading) => html`
                     ? html`
                         <div class="search-result">
                             ${results.length > 0
-                                ? html`${results.map(immTemplate)}`
+                                ? html`${results.map(tableTemplate)}`
                                 : html`
                                     <div class="no-match">
                                         <p>No match was found!</p>
@@ -52,19 +52,43 @@ const searchTemplate = (results, isLoading) => html`
     </section>
 `;
 
-const immTemplate = (result) => html`
-    <div class="result">
-        <div class="card">
-            <div class="info">
-                <p class="meme-title">${result.producer}</p>
-                <p class="meme-title">${result.label}</p>
-            </div>
-            <div id="data-buttons">
-                <a class="button" href="/imm-details/${result._id}">Details</a>
-            </div>
-        </div>
-    </div>
+const tableTemplate = (result) => html`
+    <table class="files-table">
+        <thead>
+            <tr>
+                <th>Brand</th>
+                <th>Label</th>
+                <th>Type</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>${result.producer}</td>
+                <td>${result.label}</td>
+                <td>${result.type}</td>
+                <td>
+                    <a class="button" href="/imm-details/${result._id}">Details</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 `;
+
+// const immTemplate = (result) => html`
+//     <div class="result">
+//         <div class="card">
+//             <div class="info">
+//                 <p class="meme-title">${result.producer}</p>
+//                 <p class="meme-title">${result.label}</p>
+//             </div>
+//             <div id="data-buttons">
+//                 <a class="button" href="/imm-details/${result._id}">Details</a>
+//             </div>
+//         </div>
+//     </div>
+// `;
 
 let context = null;
 
