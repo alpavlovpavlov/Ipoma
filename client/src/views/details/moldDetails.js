@@ -1,6 +1,5 @@
 import { html } from 'https://unpkg.com/lit?module';
 
-import { host } from '../../data/api.js';
 import { getUser } from '../../util/util.js';
 import { getItem } from '../../data/item.js';
 import { deleteMoldAndItem, getMoldByItemId } from '../../data/mold.js';

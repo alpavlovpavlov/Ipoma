@@ -3,7 +3,6 @@ import { html } from 'https://unpkg.com/lit?module';
 import { onSubmit } from '../../middlewears/submit.js';
 import { searchMold } from '../../data/mold.js';
 import { titleChange } from '../../util/title.js';
-import { getUser } from '../../util/util.js';
 import { notifyNoEvent } from '../notify.js';
 import { inputSanitizer } from "../../util/changeElementState.js";
 
@@ -76,8 +75,6 @@ export function searchMoldPage(ctx) {
 
 async function onSearch(event) {
     const { data, form } = onSubmit(event);
-    // const user = getUser();
-    // let extention = null;
     
     try {
         context.render(searchTemplate('', true));

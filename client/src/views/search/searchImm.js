@@ -37,8 +37,8 @@ const searchTemplate = (results, isLoading) => html`
                         <div class="wrap-table">
                             ${results.length > 0
                                 ? html`
-                                    <h1>Search Results</h1>
-                                    <table class="files-table">
+                                    <h2>Search Results</h2>
+                                    <table class="right-table">
                                         <thead>
                                             <tr>
                                                 <th>Brand</th>
