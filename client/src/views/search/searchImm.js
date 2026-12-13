@@ -73,7 +73,7 @@ const tableTemplate = (result) => html`
         <td>${result.label}</td>
         <td>${result.type}</td>
         <td>
-            <a class="button" href="/imm-details/${result._id}">Details</a>
+            <a href="/imm-details/${result._id}">Details</a>
         </td>
     </tr>
 `;
