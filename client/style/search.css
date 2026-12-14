@@ -132,12 +132,12 @@
 }
 
 /* Main heading */
-.search > h1 {
+/* .search > h1 {
   grid-column: 1 / -1;
   grid-row: 1;
   text-align: center;
   margin: 0 0 20px 0;
-}
+} */
 
 /* Search form */
 .search .form-group {
