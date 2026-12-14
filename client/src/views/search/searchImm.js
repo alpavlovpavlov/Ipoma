@@ -35,9 +35,9 @@ const searchTemplate = (results, isLoading) => html`
                 ${Array.isArray(results) == true
                     ? html`
                         <div class="wrap-table">
-                            <h1>Search Result</h1>
                             ${results.length > 0
                                 ? html`
+                                    <h2 class="results-title">Search Result</h2>
                                     <table class="right-table">
                                         <thead>
                                             <tr>
