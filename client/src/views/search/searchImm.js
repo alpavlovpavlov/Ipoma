@@ -7,9 +7,9 @@ import { notifyNoEvent } from '../notify.js';
 
 const searchTemplate = (results, isLoading) => html`
     <section class="search">
-        <h1>Search IMM</h1>
-
+        
         <form class="form-group" action="/search" method="post" @submit=${onSearch}>
+            <h1>Search IMM</h1>
             <input id="producer" type="text" class="input-create" name="producer" placeholder="Search by brand">
             <input id="imm" type="text" class="input-create" name="label" placeholder="Search by label">
             <input id="force" type="text" class="input-create" name="force" placeholder="Search by clamping force, t">
@@ -37,7 +37,7 @@ const searchTemplate = (results, isLoading) => html`
                         <div class="wrap-table">
                             ${results.length > 0
                                 ? html`
-                                    <h2 class="results-title">Search Result</h2>
+                                    <h2 class="results-title">Search Results</h2>
                                     <table class="right-table">
                                         <thead>
                                             <tr>
