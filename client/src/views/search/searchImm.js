@@ -7,7 +7,6 @@ import { notifyNoEvent } from '../notify.js';
 
 const searchTemplate = (results, isLoading) => html`
     <section class="search">
-        
         <form class="form-group" action="/search" method="post" @submit=${onSearch}>
             <h1>Search IMM</h1>
             <input id="producer" type="text" class="input-create" name="producer" placeholder="Search by brand">

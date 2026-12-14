@@ -9,9 +9,8 @@ import { inputSanitizer } from "../../util/changeElementState.js";
 
 const searchTemplate = (results, isLoading, extention) => html`
     <section class="search">
-        <h1>Search Item</h1>
-
         <form class="form-group" action="/search" method="post" @submit=${onSearch}>
+            <h1>Search Item</h1>
             <input id="item" type="text" class="input-create name" name="name" placeholder="Search by Name...">
             
             <select type="text" name="type">
@@ -40,6 +39,7 @@ const searchTemplate = (results, isLoading, extention) => html`
                         <div class="wrap-table">
                             ${results.length > 0
                                 ? html`
+                                    <h2 class="results-title">Search Results</h2>
                                     <table class="right-table">
                                         <thead>
                                             <tr>
