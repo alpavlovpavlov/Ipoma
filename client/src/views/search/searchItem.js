@@ -39,7 +39,21 @@ const searchTemplate = (results, isLoading, extention) => html`
                     ? html`
                         <div class="search-result">
                             ${results.length > 0
-                                ? html`${results.map((result) => itemTemplate(result, extention))}`
+                                ? html`
+                                    <table class="right-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Image</th>
+                                                <th>Name</th>
+                                                <th>Shape</th>
+                                                <th>Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${results.map((result) => tableTemplate(result, extention))}
+                                        </tbody>
+                                    </table>
+                                `
                                 : html`
                                     <div class="no-match">
                                         <p>No match was found!</p>
@@ -55,23 +69,39 @@ const searchTemplate = (results, isLoading, extention) => html`
     </section>
 `;
 
-const itemTemplate = (result, extention) => html`
-    <div class="result">
-        <div class="card">
-            <div class="info">
-                <p class="meme-title">${result.name}</p>
-                <img class="meme-image" alt="meme-img" src="${result.image}">
-            </div>
-            <div id="data-buttons">
-                ${extention == 'ipoma'
-                    ? html`<a class="button" href="/details/${result._id}">Details</a>`
-                    : html`<a class="button" href="/item-details/${result._id}">Details</a>`
-                }
-                
-            </div>
-        </div>
-    </div>
+const tableTemplate = (result, extention) => html`
+    <tr>
+        <td>
+            <img class="meme-image" alt="meme-img" src="${result.image}">
+        </td>
+        <td>${result.name}</td>
+        <td>${result.shape}</td>
+        <td>
+            ${extention == 'ipoma'
+                ? html`<a href="/details/${result._id}">Details</a>`
+                : html`<a href="/item-details/${result._id}">Details</a>`
+            }
+        </td>
+    </tr>
 `;
+
+// const itemTemplate = (result, extention) => html`
+//     <div class="result">
+//         <div class="card">
+//             <div class="info">
+//                 <p class="meme-title">${result.name}</p>
+//                 <img class="meme-image" alt="meme-img" src="${result.image}">
+//             </div>
+//             <div id="data-buttons">
+//                 ${extention == 'ipoma'
+//                     ? html`<a class="button" href="/details/${result._id}">Details</a>`
+//                     : html`<a class="button" href="/item-details/${result._id}">Details</a>`
+//                 }
+                
+//             </div>
+//         </div>
+//     </div>
+// `;
 
 let context = null;
 
