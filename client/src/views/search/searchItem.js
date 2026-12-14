@@ -85,24 +85,6 @@ const tableTemplate = (result, extention) => html`
     </tr>
 `;
 
-// const itemTemplate = (result, extention) => html`
-//     <div class="result">
-//         <div class="card">
-//             <div class="info">
-//                 <p class="meme-title">${result.name}</p>
-//                 <img class="meme-image" alt="meme-img" src="${result.image}">
-//             </div>
-//             <div id="data-buttons">
-//                 ${extention == 'ipoma'
-//                     ? html`<a class="button" href="/details/${result._id}">Details</a>`
-//                     : html`<a class="button" href="/item-details/${result._id}">Details</a>`
-//                 }
-                
-//             </div>
-//         </div>
-//     </div>
-// `;
-
 let context = null;
 
 export function searchItemPage(ctx) {

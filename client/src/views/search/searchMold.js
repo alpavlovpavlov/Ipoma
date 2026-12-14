@@ -31,9 +31,22 @@ const searchTemplate = (results, isLoading) => html`
             : html`
                 ${Array.isArray(results) == true
                     ? html`
-                        <div class="search-result">
+                        <div class="wrap-table">
                             ${results.length > 0
-                                ? html`${results.map((result) => moldTemplate(result))}`
+                                ? html`
+                                    <table class="right-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Item name</th>
+                                                <th>Mold number</th>
+                                                <th>Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${results.map((result) => tableTemplate(result))}
+                                        </tbody>
+                                    </table>
+                                `
                                 : html`
                                     <div class="no-match">
                                         <p>No match was found!</p>
@@ -49,18 +62,28 @@ const searchTemplate = (results, isLoading) => html`
     </section>
 `;
 
-const moldTemplate = (result) => html`
-    <div class="result">
-        <div class="card">
-            <div class="info">
-                <p class="meme-title">${result.name}</p>
-            </div>
-            <div id="data-buttons">
-                <a class="button" href="/details/${result._itemId}">Details</a>
-            </div>
-        </div>
-    </div>
+const tableTemplate = (result) => html`
+    <tr>
+        <td>${result.name}</td>
+        <td>${result.serialNumber}</td>
+        <td>
+            <a href="/details/${result._itemId}">Details</a>
+        </td>
+    </tr>
 `;
+
+// const moldTemplate = (result) => html`
+//     <div class="result">
+//         <div class="card">
+//             <div class="info">
+//                 <p class="meme-title">${result.name}</p>
+//             </div>
+//             <div id="data-buttons">
+//                 <a class="button" href="/details/${result._itemId}">Details</a>
+//             </div>
+//         </div>
+//     </div>
+// `;
 
 let context = null;
 
