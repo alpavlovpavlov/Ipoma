@@ -37,7 +37,7 @@ const searchTemplate = (results, isLoading, extention) => html`
             : html`
                 ${Array.isArray(results) == true
                     ? html`
-                        <div class="search-result">
+                        <div class="wrap-table">
                             ${results.length > 0
                                 ? html`
                                     <table class="right-table">
@@ -72,7 +72,7 @@ const searchTemplate = (results, isLoading, extention) => html`
 const tableTemplate = (result, extention) => html`
     <tr>
         <td>
-            <img class="meme-image" alt="meme-img" src="${result.image}">
+            <img src="${result.image}" width="24">
         </td>
         <td>${result.name}</td>
         <td>${result.shape}</td>
