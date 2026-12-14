@@ -224,3 +224,8 @@
   width: 100%;
   max-width: 600px;
 }
+
+.search .right-table th:first-child,
+.search .right-table td:first-child {
+  width: 30%;
+}
