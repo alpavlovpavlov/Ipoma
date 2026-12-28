@@ -31,12 +31,12 @@ const searchTemplate = (results, isLoading, extention) => html`
             <button type="submit" class="searchbtn">Search</button>
         </form>
 
-        ${isLoading
-            ? html`<h3>Loading &hellip;</h3>`
-            : html`
-                ${Array.isArray(results) == true
-                    ? html`
-                        <div class="wrap-table">
+        <div class="wrap-table">
+            ${isLoading
+                ? html`<h3>Loading &hellip;</h3>`
+                : html`
+                    ${Array.isArray(results) == true
+                        ? html`
                             ${results.length > 0
                                 ? html`
                                     <h2 class="results-title">Search Results</h2>
@@ -60,12 +60,12 @@ const searchTemplate = (results, isLoading, extention) => html`
                                     </div>
                                 `
                             }
-                        </div>
-                    `
-                    : ''
-                }
-            `
-        }
+                        `
+                        : ''
+                    }
+                `
+            }
+        </div>
     </section>
 `;
 
