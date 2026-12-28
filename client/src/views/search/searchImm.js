@@ -28,41 +28,41 @@ const searchTemplate = (results, isLoading) => html`
             <button type="submit" class="searchbtn">Search</button>
         </form>
 
-        ${isLoading
-            ? html`<h3>Loading &hellip;</h3>`
-            : html`
-                ${Array.isArray(results) == true
-                    ? html`
-                        <div class="wrap-table">
-                            ${results.length > 0
-                                ? html`
-                                    <h2 class="results-title">Search Results</h2>
-                                    <table class="right-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Brand</th>
-                                                <th>Label</th>
-                                                <th>Type</th>
-                                                <th>Details</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            ${results.map(tableTemplate)}
-                                        </tbody>
-                                    </table>
-                                `
-                                : html`
-                                    <div class="no-match">
-                                        <p>No match was found!</p>
-                                    </div>
-                                `
-                            }
-                        </div>
-                    `
-                    : ''
-                }
-            `
-        }
+        <div class="wrap-table">
+            ${isLoading
+                ? html`<h3>Loading &hellip;</h3>`
+                : html`
+                    ${Array.isArray(results) == true
+                        ? html`
+                                ${results.length > 0
+                                    ? html`
+                                        <h2 class="results-title">Search Results</h2>
+                                        <table class="right-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Brand</th>
+                                                    <th>Label</th>
+                                                    <th>Type</th>
+                                                    <th>Details</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${results.map(tableTemplate)}
+                                            </tbody>
+                                        </table>
+                                    `
+                                    : html`
+                                        <div class="no-match">
+                                            <p>No match was found!</p>
+                                        </div>
+                                    `
+                                }
+                        `
+                        : ''
+                    }
+                `
+            }
+        </div>
     </section>
 `;
 
