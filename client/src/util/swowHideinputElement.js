@@ -35,3 +35,15 @@ export function showHideVolumeElement() {
     }
   })
 }
+
+export function showHideLabelElement() {
+  const div = document.getElementById('label').parentElement;
+  
+  document.getElementById('item-type').addEventListener("input", function() {
+    if (this.value === 'Container') {
+      div.style.display = 'block';
+    } else {
+      div.style.display = 'none';
+    }
+  })
+}

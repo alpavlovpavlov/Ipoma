@@ -5,7 +5,7 @@ import { sendDrawing } from "../../data/item.js";
 import { getUser } from "../../util/util.js";
 import { titleChange } from '../../util/title.js';
 import { pdfPreview, fileInput, imagePreview, inputValidation, handleImputAndSelect, inputSanitizer } from "../../util/changeElementState.js";
-import { showHideVolumeElement } from "../../util/swowHideinputElement.js";
+import { showHideVolumeElement, showHideLabelElement } from "../../util/swowHideinputElement.js";
 import { notifyNoEvent } from "../notify.js";
 
 const itemTemplate = () => html`
@@ -119,6 +119,7 @@ export function createItemPage(ctx) {
   ctx.render(itemTemplate());
   
   handleImputAndSelect();
+  showHideLabelElement();
   showHideVolumeElement();
   fileInput();
   pdfPreview('label');
