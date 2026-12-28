@@ -91,6 +91,13 @@ router.post('/search', async (req, res) => {
 
   try {
     const result = await immService.searchImm(producer, label, force, injectionUnit, type);
+
+    result.sort((a, b) => {
+        const numA = Number(a.label.split('/')[1]);
+        const numB = Number(b.label.split('/')[1]);
+
+        return numA - numB;
+    })
   
     res.json(result);
   } catch (error) {
