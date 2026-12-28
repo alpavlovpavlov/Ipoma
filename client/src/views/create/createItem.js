@@ -89,7 +89,7 @@ const itemTemplate = () => html`
             <img id="drawing-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
           </div>
           
-          <label>Upload drawings</label>
+          <label>Upload item drawings</label>
         </div>
         
         <div class="input-group file-group">
