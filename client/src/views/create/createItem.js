@@ -74,7 +74,7 @@ const itemTemplate = () => html`
           <div class="file-box">
             <span class="file-text">Choose file</span>
             <span class="file-name">No file selected</span>
-            <img id="image-preview" style="display:none; margin-top:10px; max-width:40px;" />
+            <img id="label-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
           </div>
 
           <label>Upload label drawings</label>
