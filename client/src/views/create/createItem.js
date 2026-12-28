@@ -77,7 +77,7 @@ const itemTemplate = () => html`
             <img id="image-preview" style="display:none; margin-top:10px; max-width:40px;" />
           </div>
 
-          <label>Upload an label drawing</label>
+          <label>Upload label drawings</label>
         </div>
 
         <div class="input-group file-group not-required">
