@@ -120,10 +120,7 @@ const tableTemplate = (file, dr, role) => html`
         </td>
 
         ${dr
-            ? html`
-                <td>Label drawings</td>
-                <td>Item drawings</td>
-            `
+            ? html`<td>Item drawing</td>`
             : html`<td>TDS</td>`
         }    
 
