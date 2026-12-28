@@ -34,12 +34,14 @@ function editImm(id, data) {
 
 function searchImm(producer = '', label = '', force = '', injectionUnit = '', type = '') {
     const query = {};
+    const label1 = '';
 
     if (producer) {
         query.producer = new RegExp(producer, 'i');
     }
 
     if (label) {
+        label1 = label.split('/')[1];
         query.label = new RegExp(label, 'i');
     }
 
@@ -55,7 +57,7 @@ function searchImm(producer = '', label = '', force = '', injectionUnit = '', ty
         query.type = new RegExp(type, 'i');
     }
     
-    return Imm.find(query).sort({label: 1});
+    return Imm.find(query).sort({label1: 1});
 }
 
 async function addOptionToAnImm(immId, optionId) {
