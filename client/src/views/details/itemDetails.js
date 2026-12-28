@@ -38,6 +38,7 @@ const itemDetailsTemplate = (item, isLoading, currentUser, relatedItems) => html
                         ${item.itemDrawing.length > 0 || item.tds.length > 0
                             ? html`
                                 <tbody>
+                                    ${item.labelDrawing.map((file) => tableTemplate(file, true, currentUser.role))}
                                     ${item.itemDrawing.map((file) => tableTemplate(file, true, currentUser.role))}
                                     ${tableTemplate(item.tds, false, currentUser.role)}
                                 </tbody>
@@ -119,10 +120,7 @@ const tableTemplate = (file, dr, role) => html`
         </td>
 
         ${dr
-            ? html`
-                <td>Label drawing</td>
-                <td>Item drawing</td>
-            `
+            ? html`<td>Item drawing</td>`
             : html`<td>TDS</td>`
         }    
 
