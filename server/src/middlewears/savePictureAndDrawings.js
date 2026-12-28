@@ -19,6 +19,10 @@ const storage = new CloudinaryStorage({
       folder = 'ipoma/items/tds';
     }
 
+    if (file.fieldname == 'labelDrawing') {
+      folder = 'ipoma/items/labels';
+    }
+
     if (file.fieldname == 'itemDrawing') {
       folder = 'ipoma/items/drawings';
     }
