@@ -55,7 +55,7 @@ function searchImm(producer = '', label = '', force = '', injectionUnit = '', ty
         query.type = new RegExp(type, 'i');
     }
     
-    return Imm.find(query);
+    return Imm.find(query).sort({label: 1});
 }
 
 async function addOptionToAnImm(immId, optionId) {
