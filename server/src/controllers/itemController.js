@@ -99,17 +99,20 @@ router.post('/match', async (req, res) => {
 router.post('/upload',
   uploadPicturesAndDrawings.fields([
     { name: 'image', maxCount: 1 },
+    { name: 'labelDrawing', maxCount: 10 },
     { name: 'itemDrawing', maxCount: 10 },
     { name: 'tds', maxCount: 1}
   ]),
   async (req, res) => {
     try {
       const image = req.files.image?.[0]?.path;
+      const labelDrawings = req.files.labelDrawing?.map(x => x.path) || [];
       const itemDrawings = req.files.itemDrawing?.map(x => x.path) || [];
       const tds = req.files.tds?.[0]?.path;
 
       res.json({
         image,
+        labelDrawings,
         itemDrawings,
         tds
       });
