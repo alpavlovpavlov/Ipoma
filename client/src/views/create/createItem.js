@@ -69,6 +69,18 @@ const itemTemplate = () => html`
         </div>
 
         <div class="input-group file-group not-required">
+          <input id="label" type="file" name="labelDrawing" accept="application/pdf" multiply hidden />
+
+          <div class="file-box">
+            <span class="file-text">Choose file</span>
+            <span class="file-name">No file selected</span>
+            <img id="image-preview" style="display:none; margin-top:10px; max-width:40px;" />
+          </div>
+
+          <label>Upload an label drawing</label>
+        </div>
+
+        <div class="input-group file-group not-required">
           <input id="drawing" type="file" name="itemDrawing" accept="application/pdf" multiple hidden />
           
           <div class="file-box">
@@ -109,6 +121,7 @@ export function createItemPage(ctx) {
   handleImputAndSelect();
   showHideVolumeElement();
   fileInput();
+  pdfPreview('label');
   pdfPreview('drawing');
   pdfPreview('tds');
   imagePreview();
@@ -180,6 +193,7 @@ async function onCreate(event) {
 
       item.image = uploadedFiles.image;
       item.tds = uploadedFiles.tds;
+      item.labelDrawing = uploadedFiles.label;
       item.itemDrawing = uploadedFiles.itemDrawings;
       
       localStorage.setItem('item', JSON.stringify(item));

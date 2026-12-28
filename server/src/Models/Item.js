@@ -50,6 +50,17 @@ const itemSchema = new mongoose.Schema({
         }
     },
 
+    labelDrawing: {
+        type: [String],
+        validate: {validator: function (value) {
+            value.forEach(element => {
+                return element.toLowerCase().endsWith(".pdf");
+            });
+        },
+            message: "File must be PDF"
+        }
+    },
+
     tds: {
         type: String,
         validate: {validator: function (value) {

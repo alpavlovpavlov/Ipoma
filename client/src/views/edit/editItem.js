@@ -89,10 +89,29 @@ const editItemTemplate = (item, isLoading) => html`
                         </div>
 
                         <div class="input-group file-group not-required">
+                            <input id="label" type="file" name="labelDrawing" accept="application/pdf" multiple hidden />
+                            
+                            <div class="file-box">
+                                <span class="file-text">Choose label drawings</span>
+                                ${item.labels.length > 0
+                                    ? html`
+                                        <span class="file-name">${item.labels}</span>
+                                        <img id="file-preview" src="../../../images/pdf-icon.png" style="margin-top:10px; max-width:20px" type="application/pdf" />
+                                    `
+                                    : html`
+                                        <span class="file-name">No file selected</span>
+                                        <img id="file-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
+                                    `
+                                }
+                            </div>
+                            <label class="floating-label">Upload drawings</label>
+                        </div>
+
+                        <div class="input-group file-group not-required">
                             <input id="file" type="file" name="itemDrawing" accept="application/pdf" multiple hidden />
                             
                             <div class="file-box">
-                                <span class="file-text">Choose drawings</span>
+                                <span class="file-text">Choose item drawings</span>
                                 ${item.drawings.length > 0
                                     ? html`
                                         <span class="file-name">${item.drawings}</span>
@@ -149,6 +168,7 @@ export async function editItemPage(ctx) {
 
         item = await getItem(itemId);
 
+        item.labels = item.labelDrawing.map(d => d.split('/').pop().split('___')[1]).join(' / ');
         item.drawings = item.itemDrawing.map(d => d.split('/').pop().split('___')[1]).join(' / ');
 
         ctx.render(editItemTemplate(item, false));
@@ -157,6 +177,7 @@ export async function editItemPage(ctx) {
         editForm();
         drawingGroup(item);
         imagePreview();
+        pdfPreview('label');
         pdfPreview('file');
         pdfPreview('tds');
         fileInput();
@@ -171,6 +192,7 @@ export async function editItemPage(ctx) {
 async function onEdit(event) {
     const { data, form, formData } = onSubmit(event);
     const image = formData.get('image');
+    const labels = formData.getAll('labelDrawing');
     const drawings = formData.getAll('itemDrawing');
     const tds = formData.get('tds');
     let uploadedFiles = {};
@@ -190,7 +212,7 @@ async function onEdit(event) {
             if (data.type == "Container" && data.volume == "") throw "All fields in red are required!";
             if (data.type !== "Container") data.volume = null;
 
-            if (image && image.size > 0 || tds && tds.size > 0 || drawings[0].name != '') {
+            if (image && image.size > 0 || tds && tds.size > 0 || labels[0].name != '' || drawings[0].name != '') {
                 uploadedFiles = await sendDrawing(formData);
             }
 
@@ -204,6 +226,12 @@ async function onEdit(event) {
                 data.tds = item.tds;
             } else {
                 data.tds = uploadedFiles.tds;
+            }
+
+            if (labels[0].name == '') {
+                data.labelDrawing = item.labelDrawing;
+            } else {
+                data.labelDrawing = uploadedFiles.labelDrawings;
             }
 
             if (drawings[0].name == '') {
