@@ -38,8 +38,8 @@ const itemDetailsTemplate = (item, isLoading, currentUser, relatedItems) => html
                         ${item.itemDrawing.length > 0 || item.labelDrawing.length > 0 || item.tds.length > 0
                             ? html`
                                 <tbody>
-                                    ${item.labelDrawing.map((file) => console.log(file))}
-                                    ${item.itemDrawing.map((file) => tableTemplate(file, true, currentUser.role))}
+                                    ${item.labelDrawing.map((file) => tableTemplate(file, true, 'Label Drawing', currentUser.role))}
+                                    ${item.itemDrawing.map((file) => tableTemplate(file, true, 'Item Drawing', currentUser.role))}
                                     ${tableTemplate(item.tds, false, currentUser.role)}
                                 </tbody>
                             `
@@ -113,14 +113,14 @@ const itemDetailsTemplate = (item, isLoading, currentUser, relatedItems) => html
     </section>
 `;
 console.log();
-const tableTemplate = (file, dr, role) => html`
+const tableTemplate = (file, dr, fileType, role) => html`
     <tr>
         <td>
             <img src="/images/pdf-icon.png" width="24">
         </td>
 
         ${dr
-            ? html`<td>Item drawing</td>`
+            ? html`<td>${fileType}</td>`
             : html`<td>TDS</td>`
         }    
 
