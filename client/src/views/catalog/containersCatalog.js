@@ -1,6 +1,5 @@
 import { html } from 'https://unpkg.com/lit?module';
 
-import { host } from '../../data/api.js';
 import { getAll } from '../../data/item.js';
 import { getUser } from '../../util/util.js';
 import { titleChange } from '../../util/title.js';

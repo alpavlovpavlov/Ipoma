@@ -1,6 +1,5 @@
 import { html } from 'https://unpkg.com/lit?module';
 
-import { host } from '../../data/api.js';
 import { editItem, getItem, sendDrawing } from '../../data/item.js';
 import { onSubmit } from '../../middlewears/submit.js';
 import { titleChange } from '../../util/title.js';
@@ -96,11 +95,11 @@ const editItemTemplate = (item, isLoading) => html`
                                 ${item.labels.length > 0
                                     ? html`
                                         <span class="file-name">${item.labels}</span>
-                                        <img id="file-preview" src="../../../images/pdf-icon.png" style="margin-top:10px; max-width:20px" type="application/pdf" />
+                                        <img id="label-preview" src="../../../images/pdf-icon.png" style="margin-top:10px; max-width:20px" type="application/pdf" />
                                     `
                                     : html`
                                         <span class="file-name">No file selected</span>
-                                        <img id="file-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
+                                        <img id="label-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
                                     `
                                 }
                             </div>
