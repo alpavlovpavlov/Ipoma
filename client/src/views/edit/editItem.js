@@ -68,7 +68,6 @@ const editItemTemplate = (item, isLoading) => html`
 
                         <div class="input-group file-group">
                             <input id="image" type="file" name="image" accept="image/*" hidden />
-
                             <div class="file-box">
                                 <span class="file-text">Choose image</span>
                                 ${item.image != ''
@@ -82,32 +81,11 @@ const editItemTemplate = (item, isLoading) => html`
                                     `
                                 }
                             </div>
-
                             <label>Upload an image</label>
-                        </div>
-
-                        <div class="input-group file-group not-required" style="display:block;">
-                            <input id="label" type="file" name="labelDrawing" accept="application/pdf" multiple hidden />
-                            
-                            <div class="file-box">
-                                <span class="file-text">Choose label drawings</span>
-                                ${item.labels.length > 0
-                                    ? html`
-                                        <span class="file-name">${item.labels}</span>
-                                        <img id="label-preview" src="../../../images/pdf-icon.png" style="margin-top:10px; max-width:20px" type="application/pdf" />
-                                    `
-                                    : html`
-                                        <span class="file-name">No file selected</span>
-                                        <img id="label-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
-                                    `
-                                }
-                            </div>
-                            <label class="floating-label">Upload drawings</label>
                         </div>
 
                         <div class="input-group file-group not-required">
                             <input id="file" type="file" name="itemDrawing" accept="application/pdf" multiple hidden />
-                            
                             <div class="file-box">
                                 <span class="file-text">Choose item drawings</span>
                                 ${item.drawings.length > 0
