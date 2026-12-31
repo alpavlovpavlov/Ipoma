@@ -208,7 +208,11 @@ async function onDelete() {
         try {
             await deleteMoldAndItem(itemId);
 
-            context.page.redirect(`/${item.type}s-catalog/${item.shape}`);
+            if(item.type !== 'Handle') {
+                context.page.redirect(`/${item.type}s-catalog/${item.shape}`);
+            } else {
+                context.page.redirect(`/${item.type}s-catalog`);
+            }
         } catch (error) {
             notifyNoEvent(error);
         }
