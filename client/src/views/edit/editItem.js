@@ -193,7 +193,7 @@ export async function editItemPage(ctx) {
 
         ctx.render(editItemTemplate(item, false));
 
-        showHideLabelElement();
+        //showHideLabelElement();
         showHideVolumeElement();
         editForm();
         drawingGroup(item);
