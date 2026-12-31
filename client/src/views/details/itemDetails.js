@@ -112,7 +112,7 @@ const itemDetailsTemplate = (item, isLoading, currentUser, relatedItems) => html
         }
     </section>
 `;
-console.log();
+
 const tableTemplate = (file, dr, fileType, role) => html`
     <tr>
         <td>

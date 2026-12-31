@@ -70,7 +70,7 @@ const optionTemplate = (item, options, isLoading, imms, role, immIds) => html`
           <div class="middle">
             <a class="button" href="/item-details/${item._id}">< Back</a>
             ${role == 'ipoma-user' || role == 'admin'
-              ? html`<button id="toggle-options" @click=${toggle}>Add an option</button>`
+              ? html`<button class="button" id="toggle-options" @click=${toggle}>Add an option</button>`
               : null
             }
           </div>
