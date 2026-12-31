@@ -147,7 +147,6 @@ async function onCreate(event) {
       
       const acceds = await createMoldAndItem({ item, mold });
       const itemType = (item.type).toLowerCase() + 's';
-      const itemShape = item.shape;
 
       const choice = confirm('Would you like to create an item option now?');
       
@@ -155,7 +154,7 @@ async function onCreate(event) {
         context.page.redirect(`/item-options/${acceds.createdItem._id}`);
       } else { 
         if(itemType !== 'handles') {
-          context.page.redirect(`/${itemType}-catalog/${itemShape}`);
+          context.page.redirect(`/${itemType}-catalog/${item.shape}`);
         } else {
           context.page.redirect(`/${itemType}-catalog`);
         }

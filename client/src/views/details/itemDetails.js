@@ -203,15 +203,16 @@ async function match() {
 
 async function onDelete() {
     const choice = confirm(`You are about to delete both, item and mold ${item.name}. Are you sure?`);
+    const itemType = (item.type).toLowerCase() + 's';
 
     if(choice) {
         try {
             await deleteMoldAndItem(itemId);
 
             if(item.type !== 'Handle') {
-                context.page.redirect(`/${item.type}s-catalog/${item.shape}`);
+                context.page.redirect(`/${itemType}-catalog/${item.shape}`);
             } else {
-                context.page.redirect(`/${item.type}s-catalog`);
+                context.page.redirect(`/${itemType}-catalog`);
             }
         } catch (error) {
             notifyNoEvent(error);
