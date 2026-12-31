@@ -3,7 +3,7 @@ import { html } from 'https://unpkg.com/lit?module';
 import { editItem, getItem, sendDrawing } from '../../data/item.js';
 import { onSubmit } from '../../middlewears/submit.js';
 import { titleChange } from '../../util/title.js';
-import { showHideVolumeElement } from '../../util/swowHideinputElement.js';
+import { showHideVolumeElement, showHideLabelElement } from '../../util/swowHideinputElement.js';
 import { handleImputAndSelect, fileInput, pdfPreview, inputValidation, inputSanitizer, editForm, imagePreview } from "../../util/changeElementState.js";
 import { drawingGroup } from '../../util/drawingGroupActivation.js';
 import { notifyNoEvent } from '../notify.js';
@@ -172,6 +172,7 @@ export async function editItemPage(ctx) {
 
         ctx.render(editItemTemplate(item, false));
 
+        showHideLabelElement();
         showHideVolumeElement();
         editForm();
         drawingGroup(item);
