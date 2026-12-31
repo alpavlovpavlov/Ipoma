@@ -40,7 +40,7 @@ export function showHideLabelElement() {
   const div = document.getElementById('label').parentElement;
   
   document.getElementById('item-type').addEventListener("input", function() {
-    if (this.value === 'Container' || this.value === 'Lid') {
+    if (this.value !== "Handle") {
       div.style.display = 'block';
     } else {
       div.style.display = 'none';

@@ -86,7 +86,7 @@ const editItemTemplate = (item, isLoading) => html`
                             <label>Upload an image</label>
                         </div>
 
-                        ${item.type === "Container" || item.type === 'Lid'
+                        ${item.type !== "Handle"
                             ? html`
                                 <div class="input-group file-group not-required" style="display:block;">
                                     <input id="label" type="file" name="labelDrawing" accept="application/pdf" multiple hidden />
@@ -193,7 +193,7 @@ export async function editItemPage(ctx) {
 
         ctx.render(editItemTemplate(item, false));
 
-        //showHideLabelElement();
+        showHideLabelElement();
         showHideVolumeElement();
         editForm();
         drawingGroup(item);
