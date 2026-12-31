@@ -155,7 +155,9 @@ async function onCreate(event) {
         context.page.redirect(`/item-options/${acceds.createdItem._id}`);
       } else {
         console.log(itemType);
-        if(itemType !== 'Handle') {
+        console.log();
+        
+        if(itemType !== 'handles') {
           context.page.redirect(`/${itemType}-catalog/${itemShape}`);
         } else {
           context.page.redirect(`/${itemType}-catalog`);
