@@ -59,8 +59,7 @@ const editItemTemplate = (item, isLoading) => html`
                                     <label>Volume, ml</label>
                                 </div>
                             `
-                        }
-                        
+                        }              
 
                         <div class="input-group">
                             <input class="input-create num" id="weight" type="number" step="0.1" placeholder="" name="weight" .value="${item.weight}" >
@@ -87,9 +86,51 @@ const editItemTemplate = (item, isLoading) => html`
                             <label>Upload an image</label>
                         </div>
 
-                        <div class="input-group file-group not-required">
+                        ${item.type === "Container" || item.type === 'Lid'
+                            ? html`
+                                <div class="input-group file-group not-required" style="display:block;">
+                                    <input id="label" type="file" name="labelDrawing" accept="application/pdf" multiple hidden />
+                                    
+                                    <div class="file-box">
+                                        <span class="file-text">Choose label drawings</span>
+                                        ${item.labels.length > 0
+                                            ? html`
+                                                <span class="file-name">${item.labels}</span>
+                                                <img id="label-preview" src="../../../images/pdf-icon.png" style="margin-top:10px; max-width:20px" type="application/pdf" />
+                                            `
+                                            : html`
+                                                <span class="file-name">No file selected</span>
+                                                <img id="label-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
+                                            `
+                                        }
+                                    </div>
+                                    <label class="floating-label">Upload drawings</label>
+                                </div>
+                            `
+                            : html`
+                                <div class="input-group file-group not-required" style="display:none;">
+                                    <input id="label" type="file" name="labelDrawing" accept="application/pdf" multiple hidden />
+                                    
+                                    <div class="file-box">
+                                        <span class="file-text">Choose label drawings</span>
+                                        ${item.labels.length > 0
+                                            ? html`
+                                                <span class="file-name">${item.labels}</span>
+                                                <img id="label-preview" src="../../../images/pdf-icon.png" style="margin-top:10px; max-width:20px" type="application/pdf" />
+                                            `
+                                            : html`
+                                                <span class="file-name">No file selected</span>
+                                                <img id="label-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
+                                            `
+                                        }
+                                    </div>
+                                    <label class="floating-label">Upload drawings</label>
+                                </div>
+                            `
+                        }          
+
+                        <div class="input-group file-group not-required" style="display:block;">
                             <input id="label" type="file" name="labelDrawing" accept="application/pdf" multiple hidden />
-                            
                             <div class="file-box">
                                 <span class="file-text">Choose label drawings</span>
                                 ${item.labels.length > 0
@@ -106,28 +147,8 @@ const editItemTemplate = (item, isLoading) => html`
                             <label class="floating-label">Upload drawings</label>
                         </div>
 
-                        <div class="input-group file-group not-required">
-                            <input id="file" type="file" name="itemDrawing" accept="application/pdf" multiple hidden />
-                            
-                            <div class="file-box">
-                                <span class="file-text">Choose item drawings</span>
-                                ${item.drawings.length > 0
-                                    ? html`
-                                        <span class="file-name">${item.drawings}</span>
-                                        <img id="file-preview" src="../../../images/pdf-icon.png" style="margin-top:10px; max-width:20px" type="application/pdf" />
-                                    `
-                                    : html`
-                                        <span class="file-name">No file selected</span>
-                                        <img id="file-preview" src="../../../images/pdf-icon.png" style="display:none; margin-top:10px; max-width:20px" type="application/pdf" />
-                                    `
-                                }
-                            </div>
-                            <label class="floating-label">Upload drawings</label>
-                        </div>
-
                         <div class="input-group file-group">
                             <input id="tds" type="file" name="tds" accept="application/pdf" multiple hidden />
-                            
                             <div class="file-box">
                                 <span class="file-text">Choose tds file</span>
                                 ${item.tds != ''
