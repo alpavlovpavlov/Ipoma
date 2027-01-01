@@ -7,8 +7,7 @@ const storage = new CloudinaryStorage({
   cloudinary,
 
   params: async (req, file) => {
-    //const extension = file.originalname.split('.').pop();
-    const isPdf = extension === 'pdf';
+    const extension = file.originalname.split('.').pop();
 
     let folder = 'ipoma/other';
 
