@@ -7,7 +7,8 @@ const storage = new CloudinaryStorage({
   cloudinary,
 
   params: async (req, file) => {
-    const extension = file.originalname.split('.').pop();
+    //const extension = file.originalname.split('.').pop();
+    const isPdf = extension === 'pdf';
 
     let folder = 'ipoma/other';
 
@@ -44,6 +45,11 @@ const storage = new CloudinaryStorage({
     return {
       folder,
       resource_type: 'image',
+
+      ...(isPdf
+      ? { transformation: [{ format: 'pdf' }] }
+      : {}),
+      
       public_id: `${Date.now()}___${safeName}`,
     };
   }
