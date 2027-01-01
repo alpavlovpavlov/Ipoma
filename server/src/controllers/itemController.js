@@ -110,7 +110,6 @@ router.post('/upload',
       const itemDrawings = req.files.itemDrawing?.map(x => x.path) || [];
       const tds = req.files.tds?.[0]?.path;
 
-      console.log('Uploaded file:', req.file);
       res.json({
         image,
         labelDrawings,
@@ -119,7 +118,6 @@ router.post('/upload',
       });
 
     } catch (error) {
-      console.error('Upload error:', error);
       const message = parseError(error);
       res.status(444).json({ message });
     }
