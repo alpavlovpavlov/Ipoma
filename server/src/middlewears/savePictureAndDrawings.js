@@ -44,12 +44,7 @@ const storage = new CloudinaryStorage({
 
     return {
       folder,
-      resource_type: 'image',
-
-      ...(isPdf
-      ? { transformation: [{ format: 'pdf' }] }
-      : {}),
-      
+      resource_type: 'image',      
       public_id: `${Date.now()}___${safeName}`,
     };
   }
